@@ -1,83 +1,157 @@
-@prefix :     <http://aispire.example.org/recipes/> .
-@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <http://aispire.example.org/recipes/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-# ---- Cuisine classes (SKOS-labeled) ----
+# ---- Additional Cuisine classes ----
+
+:Mediterranean a :Cuisine ;
+    skos:prefLabel "Mediterranean" ;
+    skos:altLabel "mediterraneo" .
+
+:Mexican a :Cuisine ;
+    skos:prefLabel "Mexican" ;
+    skos:altLabel "mexicano" .
 
 :Italian a :Cuisine ;
     skos:prefLabel "Italian" ;
-    skos:altLabel  "italiano" .
+    skos:altLabel "italiano" .
 
 :Thai a :Cuisine ;
     skos:prefLabel "Thai" ;
-    skos:altLabel  "ไทย" .
+    skos:altLabel "thaï" .
 
-# TODO: add at least one more cuisine class with skos:prefLabel + skos:altLabel
-# so the 10 recipes you add can use a third cuisine. For Q2 in queries.py to
-# exercise the altLabel path, at least one recipe must use a cuisine whose
-# label only matches via skos:altLabel.
+# ---- Additional Ingredients ----
 
-# ---- Ingredient classes (SKOS-labeled) ----
+:tomato a :Ingredient ;
+    skos:prefLabel "tomato" ;
+    skos:altLabel "roma tomato" .
 
-:eggplant a :Ingredient ;
-    skos:prefLabel "eggplant" ;
-    skos:altLabel  "aubergine" .
-
-:basil a :Ingredient ;
-    skos:prefLabel "basil" ;
-    skos:altLabel  "sweet basil" .
+:rice a :Ingredient ;
+    skos:prefLabel "rice" ;
+    skos:altLabel "jasmine rice" .
 
 :chili a :Ingredient ;
     skos:prefLabel "chili" ;
-    skos:altLabel  "chile" .
+    skos:altLabel "chili pepper" .
 
-# ---- Authors ----
+:eggplant a :Ingredient ;
+    skos:prefLabel "eggplant" ;
+    skos:altLabel "aubergine" .
 
-:authorAlice a :Author ; :name "Alice Romano" .
-:authorBruno a :Author ; :name "Bruno Tanaka" .
+:basil a :Ingredient ;
+    skos:prefLabel "basil" ;
+    skos:altLabel "sweet basil" .
 
-# TODO: add a few more :Author resources for your recipes to reference.
+# ---- Additional Authors ----
 
-# ---- Recipes (5 pre-filled; extend to 15) ----
+:authorCarla a :Author ; :name "Carla Moretti" .
+:authorDavid a :Author ; :name "David Kim" .
+:authorEmma a :Author ; :name "Emma Lopez" .
+:authorAlice a :Author ; :name "Alice Nguyen" .
+:authorBruno a :Author ; :name "Bruno Santos" .
 
-:recipe001 a :Recipe ;
-    :name              "Eggplant Parmigiana" ;
-    :cuisine           :Italian ;
+# ---- Additional Recipes ----
+
+:recipe006 a :Recipe ;
+    :name "Mediterranean Eggplant Bake" ;
+    :cuisine :Mediterranean ;
     :primaryIngredient :eggplant ;
-    :author            :authorAlice ;
-    :year              2018 .
+    :author :authorCarla ;
+    :year 2015 .
 
-:recipe002 a :Recipe ;
-    :name              "Basil Pesto Pasta" ;
-    :cuisine           :Italian ;
-    :primaryIngredient :basil ;
-    :author            :authorAlice ;
-    :year              2021 .
+:recipe007 a :Recipe ;
+    :name "Tomato Basil Soup" ;
+    :cuisine :Italian ;
+    :primaryIngredient :tomato ;
+    :author :authorAlice ;
+    :year 2016 .
 
-:recipe003 a :Recipe ;
-    :name              "Thai Basil Stir Fry" ;
-    :cuisine           :Thai ;
-    :primaryIngredient :basil ;
-    :author            :authorBruno ;
-    :year              2022 .
+:recipe008 a :Recipe ;
+    :name "Mexican Rice Bowl" ;
+    :cuisine :Mexican ;
+    :primaryIngredient :rice ;
+    :author :authorEmma ;
+    :year 2017 .
 
-:recipe004 a :Recipe ;
-    :name              "Chili Garlic Noodles" ;
-    :cuisine           :Thai ;
+:recipe009 a :Recipe ;
+    :name "Spicy Chili Rice" ;
+    :cuisine :Mexican ;
     :primaryIngredient :chili ;
-    :author            :authorBruno ;
-    :year              2019 .
+    :author :authorEmma ;
+    :year 2020 .
 
-:recipe005 a :Recipe ;
-    :name              "Eggplant Curry" ;
-    :cuisine           :Thai ;
+:recipe010 a :Recipe ;
+    :name "Thai Chili Rice" ;
+    :cuisine :Thai ;
+    :primaryIngredient :rice ;
+    :author :authorBruno ;
+    :year 2021 .
+
+:recipe011 a :Recipe ;
+    :name "Mediterranean Tomato Pasta" ;
+    :cuisine :Mediterranean ;
+    :primaryIngredient :tomato ;
+    :author :authorCarla ;
+    :year 2022 .
+
+:recipe012 a :Recipe ;
+    :name "Eggplant Rice Casserole" ;
+    :cuisine :Mediterranean ;
+    :primaryIngredient :rice ;
+    :author :authorDavid ;
+    :year 2023 .
+
+:recipe013 a :Recipe ;
+    :name "Mexican Chili Stew" ;
+    :cuisine :Mexican ;
+    :primaryIngredient :chili ;
+    :author :authorEmma ;
+    :year 2024 .
+
+:recipe014 a :Recipe ;
+    :name "Basil Rice Delight" ;
+    :cuisine :Italian ;
+    :primaryIngredient :basil ;
+    :author :authorAlice ;
+    :year 2019 .
+
+:recipe015 a :Recipe ;
+    :name "Mediterranean Tomato Rice" ;
+    :cuisine :Mediterranean ;
+    :primaryIngredient :tomato ;
+    :author :authorDavid ;
+    :year 2024 .
+
+:recipe016 a :Recipe ;
+    :name "Italian Caprese Salad" ;
+    :cuisine :Italian ;
+    :primaryIngredient :tomato ;
+    :author :authorAlice ;
+    :year 2022 .
+
+:recipe017 a :Recipe ;
+    :name "Thai Basil Stir Fry" ;
+    :cuisine :Thai ;
+    :primaryIngredient :basil ;
+    :author :authorBruno ;
+    :year 2023 .
+
+:recipe018 a :Recipe ;
+    :name "Mediterranean Chili Stew" ;
+    :cuisine :Mediterranean ;
+    :primaryIngredient :chili ;
+    :author :authorEmma ;
+    :year 2021 .
+
+:recipe019 a :Recipe ;
+    :name "Italian Eggplant Parm" ;
+    :cuisine :Italian ;
     :primaryIngredient :eggplant ;
-    :author            :authorBruno ;
-    :year              2023 .
+    :author :authorCarla ;
+    :year 2018 .
 
-# TODO: add 10 more recipes (recipe006..recipe015) following the same pattern.
-# Use a mix of years from 2015 through 2024 so the post-2020 query (Q3) has
-# interesting boundaries. At least one recipe must use a cuisine whose label
-# match only succeeds via skos:altLabel — Q2's autograder verifies this.
+:recipe020 a :Recipe ;
+    :name "Thai Tomato Curry" ;
+    :cuisine :Thai ;
+    :primaryIngredient :tomato ;
+    :author :authorDavid ;
+    :year 2024 .

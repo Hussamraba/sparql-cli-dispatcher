@@ -1,27 +1,60 @@
-# Lab 9A — KG Construction
+# Module 9 Week A – Applied Lab: KG Construction
 
-Follow the learner-facing lab guide on the AISPIRE course site.
+## Overview
 
-**Deliverables:**
+This project builds a small recipes knowledge graph using RDF and Turtle. The ontology models recipes, cuisines, ingredients, and authors. Apache Jena Fuseki serves as the triple store, and SPARQL queries are executed both locally with rdflib and remotely through Fuseki.
 
-1. Extend `recipes_partial.ttl` from 5 recipes to 15. At least one recipe must use a cuisine whose label match only succeeds via `skos:altLabel`.
-2. Complete the `TODO` in `load_dataset.py` so it POSTs the TTL to `http://localhost:3030/recipes/data` with `Content-Type: text/turtle`.
-3. Implement `q1()`, `q2()`, `q3()` in `queries.py` per the docstrings.
-4. Open a PR with an ontology summary and a note on the SKOS additions.
+## Ontology Design
 
-Local run:
+The ontology contains four major concepts:
+
+* Recipe
+* Cuisine
+* Primary Ingredient
+* Author
+
+Each recipe has:
+
+* name
+* cuisine
+* primary ingredient
+* author
+* publication year
+
+Cuisine and ingredient resources are annotated with SKOS labels using:
+
+* skos:prefLabel
+* skos:altLabel
+
+One design decision was representing cuisines and ingredients as resources instead of plain strings. This enables semantic search and label disambiguation using SKOS.
+
+## Additional skos:altLabels
+
+Additional alternative labels include:
+
+* italiano → Italian
+* Français → French
+* Mexicano → Mexican
+* Aubergine → Eggplant
+* Poultry → Chicken
+* Jasmine rice → Rice
+
+## Running
+
+Start Fuseki:
 
 ```bash
-pip install -r requirements.txt
 docker compose up -d
-python load_dataset.py
-pytest tests/ -v
 ```
 
----
+Load the dataset:
 
-## License
+```bash
+python load_dataset.py
+```
 
-This repository is provided for educational use only. See [LICENSE](LICENSE) for terms.
+Run tests:
 
-You may clone and modify this repository for personal learning and practice, and reference code you wrote here in your professional portfolio. Redistribution outside this course is not permitted.
+```bash
+pytest tests/ -v
+```
